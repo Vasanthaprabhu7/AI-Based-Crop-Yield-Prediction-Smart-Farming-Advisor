@@ -1,0 +1,61 @@
+State,District,Crop,Season,Soil_Type,Soil_pH,Nitrogen,Phosphorus,Potassium,Rainfall_mm,Temperature_C,Humidity,Area_Hectares,Irrigation,Fertilizer_Used,Sowing_Month,Yield_Ton_Per_Hectare
+Tamil Nadu,Erode,Groundnut,Rabi,Alluvial,6.09,16.0,54.5,64.8,695.4,23.7,65.7,1.08,Drip,Minimal,December,1.97
+Maharashtra,Kolhapur,Wheat,Rabi,Clay,7.15,87.0,75.2,54.8,433.6,22.3,69.3,2.04,Rainfed,Minimal,December,2.59
+Punjab,Amritsar,Wheat,Rabi,Clay,6.37,133.5,51.8,35.3,559.7,21.1,64.3,0.75,Rainfed,DAP + Potash,November,3.69
+Andhra Pradesh,East Godavari,Cotton,Kharif,Alluvial,6.88,107.1,54.3,27.5,856.2,27.3,47.2,0.95,Drip,DAP + Potash,July,2.84
+Andhra Pradesh,Anantapur,Maize,Zaid,Loamy,6.8,82.2,31.0,42.4,752.4,26.8,69.5,3.67,Canal,Organic,July,4.47
+West Bengal,Birbhum,Cotton,Kharif,Alluvial,7.11,95.6,34.0,42.5,852.0,29.4,74.6,0.91,Tube Well,DAP + Potash,July,2.5
+Maharashtra,Ahmednagar,Millet,Rabi,Red,6.8,58.7,37.2,23.0,481.3,26.9,47.8,1.41,Drip,Minimal,July,1.9
+Maharashtra,Ahmednagar,Rice,Rabi,Alluvial,6.38,122.2,31.3,31.5,1095.4,35.1,69.8,4.17,Drip,DAP + Potash,November,2.9
+Punjab,Bathinda,Groundnut,Kharif,Loamy,5.5,56.5,65.9,68.0,830.5,27.8,57.9,5.1,Rainfed,NPK Balanced,July,2.4
+Uttar Pradesh,Agra,Sugarcane,Whole Year,Black,6.55,168.9,69.4,128.0,1340.5,30.3,86.1,2.38,Sprinkler,NPK Balanced,October,81.25
+Punjab,Bathinda,Rice,Kharif,Clay,5.34,74.3,48.1,67.2,1295.8,24.4,75.8,2.67,Canal,NPK Balanced,June,4.59
+Uttar Pradesh,Kanpur,Rice,Rabi,Alluvial,5.25,128.1,30.0,44.7,1292.9,23.0,72.7,1.15,Rainfed,DAP + Potash,September,2.77
+Madhya Pradesh,Sagar,Soybean,Kharif,Loamy,8.29,23.6,56.2,33.9,865.5,27.7,62.2,2.01,Sprinkler,Organic,June,1.57
+Andhra Pradesh,Guntur,Groundnut,Kharif,Loamy,6.53,37.7,70.9,59.8,957.4,33.0,65.9,1.26,Canal,DAP + Potash,June,1.75
+Tamil Nadu,Tiruchirappalli,Rice,Kharif,Sandy,5.89,125.1,60.5,52.7,1866.5,17.2,75.6,2.54,Rainfed,Minimal,February,1.43
+Tamil Nadu,Thanjavur,Sugarcane,Whole Year,Black,6.76,185.2,100.9,103.1,1559.8,35.6,76.4,4.14,Sprinkler,Urea Rich,March,63.36
+Maharashtra,Kolhapur,Groundnut,Kharif,Sandy,7.06,41.5,28.9,26.1,536.5,32.7,68.4,1.32,Sprinkler,DAP + Potash,December,1.47
+Andhra Pradesh,Anantapur,Soybean,Kharif,Loamy,5.84,34.5,51.9,39.3,997.3,23.2,57.8,2.59,Rainfed,Organic,June,1.66
+Punjab,Amritsar,Groundnut,Zaid,Loamy,5.0,36.0,43.3,53.0,361.9,24.0,66.4,3.3,Drip,Organic,January,2.1
+Andhra Pradesh,Guntur,Sugarcane,Whole Year,Clay,6.37,192.6,98.0,75.4,1471.6,32.1,68.1,3.29,Sprinkler,Organic,March,71.34
+West Bengal,Bardhaman,Rice,Kharif,Alluvial,6.69,136.9,65.9,25.5,1825.1,27.4,69.6,1.43,Tube Well,NPK Balanced,June,4.78
+Tamil Nadu,Thanjavur,Wheat,Rabi,Alluvial,6.12,81.4,69.0,23.9,397.0,17.5,62.3,1.93,Rainfed,DAP + Potash,December,2.58
+Karnataka,Mysuru,Wheat,Rabi,Clay,7.05,116.5,66.4,31.0,703.9,16.8,61.3,2.18,Canal,DAP + Potash,November,4.26
+West Bengal,Bardhaman,Sugarcane,Whole Year,Loamy,8.06,132.9,75.8,106.8,1625.4,27.7,82.6,0.95,Sprinkler,NPK Balanced,March,74.64
+Andhra Pradesh,Krishna,Millet,Rabi,Red,6.09,40.6,38.5,31.2,492.9,28.9,56.5,1.77,Rainfed,Urea Rich,October,1.88
+Tamil Nadu,Erode,Millet,Kharif,Sandy,5.62,46.0,52.5,34.6,267.4,28.9,53.0,2.09,Canal,NPK Balanced,October,1.96
+Madhya Pradesh,Ujjain,Sugarcane,Whole Year,Alluvial,7.67,148.2,78.4,114.9,1969.6,27.6,62.6,1.59,Rainfed,Minimal,January,47.77
+Madhya Pradesh,Jabalpur,Wheat,Rabi,Alluvial,5.7,137.3,59.4,53.3,405.8,22.7,64.6,2.97,Canal,Urea Rich,November,3.99
+Andhra Pradesh,Kurnool,Groundnut,Zaid,Red,5.72,37.3,55.6,49.5,594.3,24.5,67.5,2.56,Canal,Organic,January,2.22
+Andhra Pradesh,Guntur,Sugarcane,Whole Year,Alluvial,6.64,186.2,96.4,126.4,2127.0,24.5,63.6,2.66,Tube Well,Minimal,October,62.97
+Karnataka,Mysuru,Millet,Kharif,Sandy,6.32,65.2,23.3,29.8,599.1,27.6,45.6,3.34,Tube Well,Urea Rich,June,2.18
+Madhya Pradesh,Jabalpur,Millet,Rabi,Loamy,5.34,50.0,39.9,27.2,275.2,32.7,72.5,2.53,Rainfed,Urea Rich,November,0.8
+Maharashtra,Nagpur,Wheat,Rabi,Alluvial,6.55,110.6,43.0,34.6,425.7,20.7,70.1,1.75,Tube Well,DAP + Potash,December,3.76
+West Bengal,Murshidabad,Cotton,Kharif,Alluvial,6.76,116.1,48.6,46.3,763.6,37.1,64.2,2.98,Rainfed,NPK Balanced,July,1.5
+West Bengal,Murshidabad,Sugarcane,Whole Year,Loamy,6.52,146.4,52.3,129.4,1310.5,32.6,49.5,1.2,Tube Well,Organic,December,46.39
+Tamil Nadu,Coimbatore,Cotton,Kharif,Black,7.06,54.2,40.6,50.9,697.5,30.7,49.6,2.21,Canal,Urea Rich,July,2.36
+Tamil Nadu,Coimbatore,Sugarcane,Whole Year,Black,7.53,129.3,92.9,89.3,985.0,24.7,76.5,2.32,Tube Well,Organic,February,65.18
+Maharashtra,Pune,Rice,Rabi,Loamy,6.85,99.6,64.6,78.5,1531.2,25.6,69.1,2.24,Drip,NPK Balanced,June,5.58
+Andhra Pradesh,East Godavari,Millet,Rabi,Alluvial,6.89,51.1,33.4,8.0,459.8,27.9,39.2,7.86,Tube Well,Urea Rich,July,1.94
+Madhya Pradesh,Bhopal,Rice,Rabi,Alluvial,6.24,138.9,41.4,53.5,1437.3,27.2,76.0,0.99,Drip,DAP + Potash,June,5.91
+Uttar Pradesh,Lucknow,Sugarcane,Whole Year,Black,7.49,207.8,74.0,90.8,1868.6,33.2,70.7,0.88,Tube Well,Organic,January,68.6
+Andhra Pradesh,Anantapur,Cotton,Kharif,Black,7.3,88.1,28.4,48.6,488.5,20.0,41.4,2.27,Canal,Urea Rich,July,1.3
+Karnataka,Mandya,Rice,Rabi,Clay,5.71,122.6,49.2,46.2,1362.5,33.7,77.1,2.46,Canal,NPK Balanced,October,3.02
+Maharashtra,Kolhapur,Cotton,Kharif,Alluvial,7.12,85.8,38.3,48.9,521.3,22.5,59.4,2.37,Tube Well,Minimal,May,1.64
+Maharashtra,Ahmednagar,Cotton,Kharif,Black,6.56,91.2,37.0,58.7,543.1,29.8,44.6,2.98,Sprinkler,DAP + Potash,July,2.56
+Madhya Pradesh,Indore,Soybean,Kharif,Loamy,6.45,47.1,59.9,41.5,936.7,31.5,71.3,6.19,Drip,Minimal,July,1.48
+Maharashtra,Pune,Rice,Rabi,Alluvial,6.47,101.2,37.7,62.5,1458.7,29.2,66.5,2.08,Canal,Urea Rich,December,4.03
+Karnataka,Mysuru,Wheat,Rabi,Clay,7.02,148.1,54.3,34.2,383.8,17.3,71.7,1.55,Tube Well,Urea Rich,December,4.51
+Andhra Pradesh,Guntur,Soybean,Kharif,Loamy,6.38,57.2,48.0,27.3,700.1,26.8,72.2,1.05,Rainfed,Urea Rich,June,1.87
+Uttar Pradesh,Varanasi,Maize,Rabi,Loamy,6.98,136.3,52.7,61.1,691.0,23.2,73.7,6.75,Rainfed,Urea Rich,July,4.78
+Uttar Pradesh,Agra,Sugarcane,Whole Year,Black,6.76,150.1,72.0,71.8,1263.6,31.9,75.8,0.88,Tube Well,Urea Rich,April,67.53
+Karnataka,Mysuru,Soybean,Kharif,Sandy,6.18,38.3,78.9,27.1,651.8,17.7,66.4,2.22,Tube Well,NPK Balanced,June,1.48
+Uttar Pradesh,Kanpur,Cotton,Kharif,Alluvial,6.74,127.6,47.1,50.4,561.3,24.7,54.6,3.34,Drip,Urea Rich,December,2.3
+Andhra Pradesh,Anantapur,Millet,Kharif,Loamy,6.7,49.2,36.7,24.0,582.5,27.6,51.4,1.0,Tube Well,Urea Rich,October,2.2
+Punjab,Ludhiana,Soybean,Kharif,Loamy,5.81,43.6,61.3,61.3,691.7,27.6,66.6,2.42,Drip,Urea Rich,October,2.17
+Karnataka,Mysuru,Groundnut,Zaid,Sandy,6.42,67.0,41.8,79.0,802.2,29.3,68.0,3.29,Canal,Urea Rich,July,2.49
+Maharashtra,Kolhapur,Groundnut,Zaid,Clay,5.55,52.3,77.0,39.0,460.6,28.7,62.0,1.27,Sprinkler,Organic,July,2.26
+Tamil Nadu,Thanjavur,Maize,Rabi,Red,6.33,142.1,56.5,39.3,732.7,25.0,82.2,0.39,Drip,Organic,June,4.14
+West Bengal,Hooghly,Maize,Zaid,Red,6.26,95.0,38.1,43.7,601.4,25.6,68.7,3.04,Rainfed,DAP + Potash,January,3.85
+Karnataka,Mandya,Groundnut,Zaid,Red,6.7,66.5,52.5,47.8,936.0,22.3,52.7,6.78,Sprinkler,Minimal,June,1.6
