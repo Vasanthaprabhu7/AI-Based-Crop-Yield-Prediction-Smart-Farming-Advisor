@@ -37,7 +37,10 @@ from src.recommendations import (
     analyze_weather_risks,
     recommend_crops,
 )
-from src.report_generator import generate_farming_report_pdf
+from src.report_generator import (
+    generate_complete_project_pdf,
+    generate_farming_report_pdf,
+)
 from src.train_model import train_and_evaluate_models, validate_dataset_for_training
 from src.visualization import (
     plot_correlation_heatmap,
@@ -45,6 +48,7 @@ from src.visualization import (
     plot_crop_distribution,
     plot_crop_production_comparison,
     plot_district_yield_analysis,
+    plot_feature_importance,
     plot_model_comparison,
     plot_nutrient_distribution,
     plot_rainfall_vs_yield,
@@ -91,7 +95,7 @@ def test_csv_upload_validation_and_sample_retrain(tmp_path: Path) -> None:
         save_model=True,
     )
     assert (tmp_path / "sample_model.pkl").exists()
-    assert len(retrained["metrics"]) == 2
+    assert len(retrained["metrics"]) == 4
 
     bad_df = sample_df.drop(columns=["Rainfall_mm", "Yield_Ton_Per_Hectare"])
     valid_bad, missing_bad, _ = validate_dataset_columns(bad_df)
@@ -130,8 +134,14 @@ def test_model_training_and_validation(tmp_path: Path) -> None:
     bundle = train_and_evaluate_models(df, model_path=model_file, is_synthetic=True, save_model=True)
 
     assert model_file.exists()
-    assert len(bundle["metrics"]) == 2
-    assert bundle["best_model_name"] in {"Random Forest Regressor", "Gradient Boosting Regressor"}
+    assert len(bundle["metrics"]) == 4
+    assert bundle["best_model_name"] in {
+        "Ridge Regression",
+        "Random Forest Regressor",
+        "Gradient Boosting Regressor",
+        "XGBoost Regressor",
+    }
+    assert len(bundle["feature_importances"]) >= 1
     for m in bundle["metrics"]:
         assert m["MAE"] >= 0
         assert m["RMSE"] >= 0
@@ -255,6 +265,7 @@ def test_visualizations_and_pdf_generation(demo_dataset: pd.DataFrame, trained_b
         plot_soil_type_analysis(demo_dataset),
         plot_crop_distribution(demo_dataset),
         plot_model_comparison(trained_bundle["metrics"]),
+        plot_feature_importance(trained_bundle["feature_importances"]),
         plot_what_if_comparison(4.2, 4.8, 2.5),
     ]
     for fig in figs:
@@ -290,6 +301,11 @@ def test_visualizations_and_pdf_generation(demo_dataset: pd.DataFrame, trained_b
     assert isinstance(pdf_bytes, bytes)
     assert len(pdf_bytes) > 1000
     assert pdf_bytes.startswith(b"%PDF-")
+
+    project_pdf = generate_complete_project_pdf(trained_bundle, demo_dataset, output_path=None)
+    assert isinstance(project_pdf, bytes)
+    assert len(project_pdf) > 5000
+    assert project_pdf.startswith(b"%PDF-")
 
 
 def test_translations_and_ui_modules_compile_cleanly() -> None:

@@ -68,14 +68,24 @@ NUMERIC_BOUNDS = {
 }
 
 STATE_DISTRICTS = {
-    "Tamil Nadu": ["Thanjavur", "Coimbatore", "Madurai", "Salem", "Erode", "Tiruchirappalli"],
-    "Punjab": ["Ludhiana", "Amritsar", "Patiala", "Jalandhar", "Bathinda"],
-    "Maharashtra": ["Pune", "Nashik", "Nagpur", "Kolhapur", "Ahmednagar"],
-    "Karnataka": ["Mysuru", "Belagavi", "Mandya", "Dharwad", "Hassan"],
-    "Andhra Pradesh": ["Guntur", "Krishna", "East Godavari", "Kurnool", "Anantapur"],
-    "Uttar Pradesh": ["Lucknow", "Meerut", "Varanasi", "Agra", "Kanpur"],
-    "Madhya Pradesh": ["Indore", "Bhopal", "Ujjain", "Jabalpur", "Sagar"],
-    "West Bengal": ["Bardhaman", "Hooghly", "Nadia", "Murshidabad", "Birbhum"],
+    "Tamil Nadu": [
+        "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri",
+        "Dindigul", "Erode", "Kallakurichi", "Kancheepuram", "Kanniyakumari", "Karur",
+        "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris",
+        "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga",
+        "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli",
+        "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore",
+        "Viluppuram", "Virudhunagar",
+    ],
+    "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Ludhiana", "Mansa", "Moga", "Patiala", "Sangrur"],
+    "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Jalgaon", "Kolhapur", "Latur", "Nagpur", "Nanded", "Nashik", "Pune", "Sangli", "Satara", "Solapur"],
+    "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bidar", "Davanagere", "Dharwad", "Hassan", "Kalaburagi", "Kolar", "Mandya", "Mysuru", "Raichur", "Shivamogga", "Tumakuru"],
+    "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Kadapa", "Kakinada", "Krishna", "Kurnool", "Nellore", "Prakasam", "Srikakulam", "Tirupati", "Visakhapatnam", "West Godavari"],
+    "Uttar Pradesh": ["Agra", "Aligarh", "Ayodhya", "Bareilly", "Gorakhpur", "Jhansi", "Kanpur", "Lucknow", "Mathura", "Meerut", "Moradabad", "Prayagraj", "Saharanpur", "Varanasi"],
+    "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+    "Telangana": ["Adilabad", "Karimnagar", "Khammam", "Mahabubnagar", "Medak", "Nalgonda", "Nizamabad", "Rangareddy", "Siddipet", "Warangal"],
+    "Madhya Pradesh": ["Bhopal", "Gwalior", "Indore", "Jabalpur", "Rewa", "Sagar", "Satna", "Ujjain"],
+    "West Bengal": ["Bankura", "Birbhum", "Hooghly", "Howrah", "Jalpaiguri", "Malda", "Murshidabad", "Nadia", "Purba Bardhaman", "Purba Medinipur"],
 }
 
 CROPS = ["Rice", "Wheat", "Maize", "Sugarcane", "Cotton", "Groundnut", "Soybean", "Millet"]
@@ -212,6 +222,8 @@ TRANSLATIONS = {
         "chart_model_cmp": "Machine Learning Model Performance Comparison",
         "chart_what_if": "What-If Yield Simulation Comparison (Estimates Only)",
         "chart_rec_score": "Crop Suitability Score Comparison",
+        "chart_feat_imp": "Top Model Feature Drivers (Explainability)",
+        "download_project_pdf": "Download Complete Project Report (PDF)",
     },
     "ta": {
         "app_name": "ஸ்மார்ட் ஃபார்ம் AI",
@@ -334,6 +346,8 @@ TRANSLATIONS = {
         "chart_model_cmp": "இயந்திர கற்றல் மாதிரி செயல்திறன் ஒப்பீடு",
         "chart_what_if": "மாற்று நிலை விளைச்சல் ஒப்பீடு (மதிப்பீடுகள் மட்டுமே)",
         "chart_rec_score": "பயிர் பொருத்த மதிப்பெண் ஒப்பீடு",
+        "chart_feat_imp": "முக்கிய விளைச்சல் கணிப்பு காரணிகள்",
+        "download_project_pdf": "முழு திட்ட அறிக்கை (PDF) பதிவிறக்கம்",
     },
 }
 

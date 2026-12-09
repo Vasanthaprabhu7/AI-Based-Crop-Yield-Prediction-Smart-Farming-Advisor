@@ -243,12 +243,31 @@ def plot_model_comparison(metrics_list: list[dict], lang: str = "en") -> go.Figu
         y="Score",
         color="Model",
         barmode="group",
-        color_discrete_sequence=["#1B5E20", "#66BB6A"],
+        color_discrete_sequence=["#1B5E20", "#2E7D32", "#66BB6A", "#00897B"],
         title=t("chart_model_cmp", lang),
         text_auto=".3f",
     )
     fig.update_traces(textposition="outside", cliponaxis=False)
     return _style_fig(fig)
+
+
+def plot_feature_importance(feature_importances: list[dict], lang: str = "en") -> go.Figure:
+    """Horizontal bar chart of top normalized feature drivers for the selected model."""
+    fdf = pd.DataFrame(feature_importances[:10])
+    if fdf.empty:
+        return _style_fig(go.Figure())
+    fdf = fdf.sort_values("Importance", ascending=True)
+    fig = px.bar(
+        fdf,
+        x="Importance",
+        y="Feature",
+        orientation="h",
+        color="Importance",
+        color_continuous_scale="Greens",
+        title=t("chart_feat_imp", lang),
+        text_auto=".3f",
+    )
+    return _style_fig(fig, height=390)
 
 
 def plot_what_if_comparison(

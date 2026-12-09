@@ -1,115 +1,114 @@
-# SMART FARM AI — AI-Based Crop Yield Prediction & Smart Farming Advisor
+# AI-Based Crop Yield Prediction & Smart Farming Advisor (`SMART FARM AI`)
 
-> *"Empowering Farmers with Artificial Intelligence and Data-Driven Agricultural Insights"*
+> Full-stack agricultural decision-support platform combining a **React + Vite + Material UI + Chart.js + Leaflet** frontend, a **FastAPI + SQLAlchemy + Celery/Redis** backend, and an **8-model Machine Learning & Deep Learning pipeline** with **Optuna**, **SHAP explainability**, **split-conformal prediction intervals**, **English / Tamil / Hindi** UI support, and **ReportLab PDF** reporting.
 
-## 1. Project Introduction
-**SMART FARM AI** is an end-to-end machine learning and agricultural decision-support web application built with **Python**, **Scikit-learn**, **Plotly**, **ReportLab**, and **Streamlit**. It estimates crop yield (tonnes/hectare) and total production (tonnes) from soil, weather, and management parameters, recommends suitable crops, provides transparent fertilizer/irrigation/sowing/weather guidance, supports interactive "What-If" simulations, and exports downloadable PDF advisory reports.
+---
 
-## 2. Problem Statement
-Farmers and agricultural planners frequently make high-stakes decisions about crop selection, fertilization, and irrigation without unified access to predictive analytics or integrated soil-weather diagnostics. Yield outcomes vary sharply with soil pH, NPK balance, rainfall, temperature, sowing timing, and irrigation method.
-
-## 3. Project Objectives
-- Build a leak-free, reproducible machine learning pipeline to predict crop yield from 16 soil, weather, location, and management features.
-- Compare multiple regression models (`RandomForestRegressor` and `GradientBoostingRegressor`) using `MAE`, `RMSE`, and `R²`.
-- Support external CSV dataset uploads with schema validation, duplicate removal, missing value imputation, and outlier capping.
-- Provide transparent, rule-based and dataset-grounded crop recommendations, NPK fertilizer guidance, irrigation advice, sowing-window checks, and weather risk alerts.
-- Deliver an interactive green-and-white Streamlit dashboard with English / Tamil (`தமிழ்`) UI switching, dynamic Plotly analytics, and ReportLab PDF export.
-
-## 4. Key Features
-- **Dashboard (`app.py`)**: KPI summary cards, CSV dataset uploader & validator, one-click model retraining, model comparison metrics, overview charts, and optional SQLite prediction history log.
-- **Crop Yield Prediction (`pages/1_Crop_Prediction.py`)**: 16-field interactive prediction form, range validation, predicted yield (`t/ha`), total production (`Yield × Area_Hectares`), and instant PDF download.
-- **Crop Recommendation (`pages/2_Crop_Recommendation.py`)**: Ranks suitable crops with transparent suitability scores (`0–100`), soil/rainfall/temperature fit explanations, and comparison chart.
-- **Smart Farming Advisor (`pages/3_Smart_Farming_Advisor.py`)**: Fertilizer & pH analysis, irrigation & water demand guidance, sowing window check, weather risk alerts, interactive What-If yield simulator, and downloadable PDF advisory report.
-- **Analytics Dashboard (`pages/4_Analytics_Dashboard.py`)**: Multi-filter (`State`, `District`, `Crop`, `Season`) interactive Plotly charts covering crop yields, production, rainfall/temperature scatter plots, soil pH & NPK distributions, correlation heatmap, and district/soil comparisons.
-- **About Project (`pages/5_About_Project.py`)**: Architecture overview, dataset schema, and responsible AI transparency notice.
-
-## 5. Technology Stack
-- **Frontend**: Streamlit, Custom CSS, Plotly
-- **Backend & Storage**: Python, CSV, SQLite (`sqlite3`)
-- **Machine Learning**: Pandas, NumPy, Scikit-learn (`ColumnTransformer`, `Pipeline`, `RandomForestRegressor`, `GradientBoostingRegressor`), Joblib
-- **Reporting**: ReportLab (PDF generation)
-- **Testing**: Pytest + Streamlit `AppTest`
-
-## 6. System Architecture
+## 1. Project Folder Structure
+```text
+├── frontend/                              # React + Vite + Material UI + Leaflet + Chart.js
+│   ├── src/
+│   │   ├── components/                    # Navbar, MetricCard, Charts, DistrictLeafletMap
+│   │   ├── contexts/                      # AuthContext, LanguageContext
+│   │   ├── dashboards/                    # FarmerDashboard, OfficerDashboard, AdminDashboard
+│   │   ├── hooks/                         # useAuth
+│   │   ├── localization/                  # translations.js (English, Tamil, Hindi)
+│   │   ├── pages/                         # LoginPage, RegisterPage, FarmsPage, PredictionPage, AdvisorPage
+│   │   └── services/                      # api.js (Axios + JWT refresh interceptor)
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/                           # auth.py, farms.py, predictions.py, advisor.py, integrations.py, admin.py
+│   │   ├── authentication/                # security.py (PBKDF2, JWT access/refresh, OAuth2, RBAC, AES helpers)
+│   │   ├── database/                      # session.py, migrations/001_init.sql (PostgreSQL+PostGIS)
+│   │   ├── models/                        # db_models.py
+│   │   ├── schemas/                       # pydantic_schemas.py
+│   │   ├── services/                      # external_data.py, cache_tasks.py (Redis/Celery), rate_limiter.py
+│   │   ├── ml/                            # dataset.py, preprocessing.py, train_pipeline.py, predictor.py
+│   │   ├── advisor/                       # engine.py (Recommendations, Alerts, What-If, Cost-Benefit)
+│   │   ├── reports/                       # pdf_report.py (ReportLab + Matplotlib + SHAP)
+│   │   ├── config.py
+│   │   └── main.py
+│   ├── datasets/                          # historical_crop_yield_demo.csv, sample_upload.csv
+│   ├── trained_models/                    # model_bundle.pkl, lstm_weather_model.pt
+│   ├── notebooks/                         # generate_presentation.py
+│   ├── tests/                             # test_api_and_ml.py
+│   └── requirements.txt
+│
+├── docs/                                  # PROJECT_REPORT.md, SYSTEM_ARCHITECTURE.md, API_DOCUMENTATION.md, DATABASE_DESIGN.md, ML_MODEL_DOCUMENTATION.md
+├── deployment/                            # Dockerfile.backend, Dockerfile.frontend, docker-compose.yml, nginx.conf, prometheus.yml, aws-ec2-deploy.sh
+├── .github/workflows/ci.yml               # Automated CI pipeline
+├── .env.example
+├── SMART_FARM_AI_Presentation.pptx        # Final presentation slide deck
+└── AI_Based_Crop_Yield_Prediction_Complete_Project.pdf
 ```
-+-----------------------+       +----------------------------------+
-|   Streamlit Frontend  | ----> |  Input Validation & Session State |
-| (app.py & pages/*.py) |       +----------------------------------+
-+-----------------------+                         |
-           |                                      v
-           |                    +----------------------------------+
-           +------------------> |   Data & ML Pipeline (src/)      |
-           |                    | - data_preprocessing.py          |
-           |                    | - train_model.py                 |
-           |                    | - prediction.py (+ SQLite log)   |
-           |                    +----------------------------------+
-           |                                      |
-           v                                      v
-+-----------------------+       +----------------------------------+
-| Advisory & Reporting  | <---- | Saved Pipeline (.pkl via Joblib) |
-| - recommendations.py  |       +----------------------------------+
-| - visualization.py    |
-| - report_generator.py |
-+-----------------------+
+*(The earlier standalone Streamlit prototype files `app.py`, `pages/`, `src/`, `data/`, `models/`, `tests/` remain available alongside the full-stack platform.)*
+
+---
+
+## 2. Installation & Running Locally
+
+### Backend (FastAPI + ML Pipeline)
+```powershell
+# 1. Install backend dependencies
+pip install -r backend/requirements.txt
+
+# 2. Configure environment (optional for local SQLite dev; copy .env.example to .env for API keys/PostgreSQL)
+Copy-Item .env.example .env
+
+# 3. Train & save all 8 ML/DL models
+python -m backend.app.ml.train_pipeline
+
+# 4. Run FastAPI server (http://127.0.0.1:8000 | Swagger: http://127.0.0.1:8000/docs)
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-## 7. Project Workflow
-1. Load bundled synthetic demonstration CSV (`data/crop_yield_dataset.csv`) or user-uploaded CSV.
-2. Validate required 17 columns (`validate_dataset_columns`).
-3. Clean data (`clean_dataset`): deduplicate, drop invalid target rows, impute missing values, and cap extreme outliers.
-4. Split into reproducible 80/20 train/test sets (`prepare_train_test_split`, `random_state=42`) before fitting `ColumnTransformer` to prevent target leakage.
-5. Train `RandomForestRegressor` and `GradientBoostingRegressor` inside separate `Pipeline` objects, evaluate (`MAE`, `RMSE`, `R²`), and persist the best pipeline to `models/crop_yield_model.pkl`.
-6. Serve predictions, crop recommendations, smart farming advisories, interactive Plotly analytics, and ReportLab PDF reports.
+### Frontend (React + Vite + Material UI)
+```powershell
+Set-Location frontend
+npm install
+npm run dev
+# Open http://localhost:5173
+```
 
-## 8. Dataset Description
-Required columns (17):
-`State`, `District`, `Crop`, `Season`, `Soil_Type`, `Soil_pH`, `Nitrogen`, `Phosphorus`, `Potassium`, `Rainfall_mm`, `Temperature_C`, `Humidity`, `Area_Hectares`, `Irrigation`, `Fertilizer_Used`, `Sowing_Month`, `Yield_Ton_Per_Hectare`.
+### Demo Accounts (Seeded Automatically on Local Startup)
+| Role | Email | Password |
+| --- | --- | --- |
+| Farmer | `farmer@smartfarm.ai` | `Farmer@123` |
+| Agricultural Officer | `officer@smartfarm.ai` | `Officer@123` |
+| Admin | `admin@smartfarm.ai` | `Admin@123` |
 
-> **Synthetic Data Notice:** The default dataset (`data/crop_yield_dataset.csv`, 1,500 generated records + 3 injected duplicates/5 missing entries to exercise cleaning) and `data/sample_data.csv` (60 rows) are **synthetic demonstration datasets** created for prototyping and educational use. They are **not** real agricultural survey data, and models trained on synthetic data are **not validated for real-world farming decisions**.
+---
 
-## 9. Machine Learning Algorithms & Evaluation
-Both algorithms use identical leak-free preprocessing (`StandardScaler` + median imputation for numeric columns; `OneHotEncoder(handle_unknown="ignore")` + most-frequent imputation for categorical columns):
+## 3. Model Evaluation Summary (Synthetic Multi-Year Demo Dataset)
+Trained on `backend/datasets/historical_crop_yield_demo.csv` (1,800 synthetic records, temporal split `Year < 2024` train / `>= 2024` test):
 
 | Model | MAE | RMSE | R² |
 | --- | ---: | ---: | ---: |
-| Random Forest Regressor | 1.6136 | 4.3834 | 0.9631 |
-| Gradient Boosting Regressor | 1.5178 | 4.0895 | 0.9679 |
+| Linear Regression | 2.7603 | 5.6343 | 0.9457 |
+| Ridge Regression | 2.7636 | 5.6280 | 0.9458 |
+| Random Forest | 1.6020 | 4.4685 | 0.9658 |
+| XGBoost | 1.2627 | 3.6351 | 0.9774 |
+| LightGBM | 1.4035 | 3.8399 | 0.9748 |
+| CatBoost *(Selected Best)* | 1.3162 | 3.3416 | 0.9809 |
+| Stacking Ensemble | 1.3662 | 3.9586 | 0.9732 |
+| PyTorch LSTM (Weather Sequence) | 3.3303 | 7.0442 | 0.9151 |
 
-*Evaluation measured on the 20% held-out test split (300 rows) of the cleaned 1,500-row synthetic demonstration dataset. **Gradient Boosting Regressor** was selected and saved to `models/crop_yield_model.pkl`.*
+> **Transparency Notice**: These metrics reflect the synthetic demonstration dataset (`historical_crop_yield_demo.csv`), **not** real agricultural survey validation. Upload verified regional CSV datasets in the Admin Control Panel before operational deployment.
 
-## 10. Installation & Running the Application
-```bash
-# 1. (Optional) Create and activate a virtual environment
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
+---
 
-# 2. Install dependencies
-pip install -r requirements.txt
+## 4. Testing & Deployment
+```powershell
+# Run full-stack backend tests (Auth, RBAC, Farms, ML/SHAP, Advisor, What-If, Cost-Benefit, PDF, CSV Upload)
+python -m pytest backend/tests -v
 
-# 3. Generate demonstration dataset & train/save the ML model
-python -m src.train_model
+# Build React production bundle
+Set-Location frontend; npm run build
 
-# 4. Run the Streamlit web application
-streamlit run app.py
-# Or if streamlit is not on PATH:
-python -m streamlit run app.py
-
-# 5. Run automated tests
-python -m pytest -v
+# Docker full-stack deployment (PostgreSQL+PostGIS, Redis, FastAPI, Celery, NGINX, Prometheus, Grafana)
+docker compose -f deployment/docker-compose.yml up -d --build
 ```
-
-## 11. Screenshots Section
-- **Dashboard**: KPI cards, CSV uploader, model comparison chart, crop overview.
-- **Crop Yield Prediction**: 16-field reactive form, metric cards, and PDF export button.
-- **Crop Recommendation**: Soil/climate suitability scoring and ranked crop table.
-- **Smart Farming Advisor**: Fertilizer/irrigation/sowing/weather tabs and What-If simulator.
-- **Analytics Dashboard**: Multi-filter Plotly EDA visualizations.
-
-*(Capture live screenshots from `http://localhost:8501` after launching the app.)*
-
-## 12. Future Enhancements
-- Integration with real regional soil health card APIs and live meteorological forecasts.
-- District-level multi-year historical crop yield datasets from verified government portals.
-- Multilingual voice assistance and expanded Tamil/regional agronomic translations.
-- Crop disease image classification companion module.
+See `docs/` for detailed [Architecture](docs/SYSTEM_ARCHITECTURE.md), [API Docs](docs/API_DOCUMENTATION.md), [Database Design](docs/DATABASE_DESIGN.md), and [ML Documentation](docs/ML_MODEL_DOCUMENTATION.md).

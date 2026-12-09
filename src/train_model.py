@@ -10,8 +10,10 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
+from xgboost import XGBRegressor
 
 from src.config import (
     CATEGORICAL_COLUMNS,
@@ -42,6 +44,42 @@ def validate_dataset_for_training(df: pd.DataFrame) -> tuple[bool, str]:
     return True, "Dataset is suitable for model training."
 
 
+def _extract_feature_importance(pipeline: Pipeline, top_n: int = 12) -> list[dict[str, Any]]:
+    """Extract normalized feature importance or absolute coefficient magnitudes from a fitted pipeline."""
+    preprocessor = pipeline.named_steps["preprocessor"]
+    regressor = pipeline.named_steps["regressor"]
+    try:
+        raw_names = preprocessor.get_feature_names_out()
+    except Exception:
+        return []
+
+    clean_names = [
+        str(name).replace("num__", "").replace("cat__", "")
+        for name in raw_names
+    ]
+
+    if hasattr(regressor, "feature_importances_"):
+        scores = np.asarray(regressor.feature_importances_, dtype=float)
+    elif hasattr(regressor, "coef_"):
+        scores = np.abs(np.asarray(regressor.coef_, dtype=float)).ravel()
+    else:
+        return []
+
+    total = float(scores.sum())
+    if total <= 0:
+        return []
+    norm_scores = scores / total
+
+    # Aggregate one-hot encoded categorical levels back to parent feature when helpful,
+    # while keeping individual driver labels clean and transparent.
+    items = [
+        {"Feature": name, "Importance": round(float(val), 4)}
+        for name, val in zip(clean_names, norm_scores)
+    ]
+    items.sort(key=lambda x: x["Importance"], reverse=True)
+    return items[:top_n]
+
+
 def train_and_evaluate_models(
     df: pd.DataFrame,
     model_path: Path = DEFAULT_MODEL_PATH,
@@ -50,7 +88,7 @@ def train_and_evaluate_models(
     random_state: int = 42,
     save_model: bool = True,
 ) -> dict[str, Any]:
-    """Train Random Forest and Gradient Boosting pipelines, evaluate them, and save the best."""
+    """Train Ridge, Random Forest, Gradient Boosting, and XGBoost pipelines; evaluate and save the best."""
     ok, validation_msg = validate_dataset_for_training(df)
     if not ok:
         raise ValueError(validation_msg)
@@ -60,6 +98,7 @@ def train_and_evaluate_models(
     )
 
     candidate_models = {
+        "Ridge Regression": Ridge(alpha=1.0),
         "Random Forest Regressor": RandomForestRegressor(
             n_estimators=150,
             max_depth=16,
@@ -73,10 +112,20 @@ def train_and_evaluate_models(
             max_depth=4,
             random_state=random_state,
         ),
+        "XGBoost Regressor": XGBRegressor(
+            n_estimators=200,
+            learning_rate=0.08,
+            max_depth=5,
+            subsample=0.9,
+            colsample_bytree=0.9,
+            random_state=random_state,
+            n_jobs=-1,
+        ),
     }
 
     results: list[dict[str, Any]] = []
     trained_pipelines: dict[str, Pipeline] = {}
+    residual_stds: dict[str, float] = {}
 
     for name, estimator in candidate_models.items():
         # Build fresh preprocessor inside each pipeline so fitting occurs strictly on X_train
@@ -92,6 +141,7 @@ def train_and_evaluate_models(
         mae = float(mean_absolute_error(y_test, preds))
         rmse = float(np.sqrt(mean_squared_error(y_test, preds)))
         r2 = float(r2_score(y_test, preds))
+        res_std = float(np.std(np.asarray(y_test) - np.asarray(preds)))
 
         results.append(
             {
@@ -102,6 +152,7 @@ def train_and_evaluate_models(
             }
         )
         trained_pipelines[name] = pipeline
+        residual_stds[name] = round(res_std, 4)
 
     # Select best valid model by highest R2, then lowest RMSE
     valid_results = [r for r in results if np.isfinite(r["R2"]) and np.isfinite(r["RMSE"])]
@@ -111,6 +162,7 @@ def train_and_evaluate_models(
     best_entry = max(valid_results, key=lambda r: (r["R2"], -r["RMSE"]))
     best_model_name = best_entry["Model"]
     best_pipeline = trained_pipelines[best_model_name]
+    feature_importances = _extract_feature_importance(best_pipeline, top_n=12)
 
     warning_msg = ""
     if best_entry["R2"] < 0.2:
@@ -143,6 +195,8 @@ def train_and_evaluate_models(
         "pipeline": best_pipeline,
         "metrics": results,
         "best_metrics": best_entry,
+        "residual_std": residual_stds[best_model_name],
+        "feature_importances": feature_importances,
         "feature_columns": CATEGORICAL_COLUMNS + NUMERIC_COLUMNS,
         "categorical_columns": CATEGORICAL_COLUMNS,
         "numeric_columns": NUMERIC_COLUMNS,

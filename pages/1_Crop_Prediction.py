@@ -45,7 +45,11 @@ def render_page() -> None:
     df: pd.DataFrame = st.session_state["dataset"]
     bundle: dict = st.session_state["model_bundle"]
     cat_opts = bundle.get("category_options", {})
-    state_dist_map = bundle.get("state_district_map", STATE_DISTRICTS)
+    raw_map = bundle.get("state_district_map", {})
+    state_dist_map = {
+        st_name: sorted(set(STATE_DISTRICTS.get(st_name, [])) | set(raw_map.get(st_name, [])))
+        for st_name in sorted(set(STATE_DISTRICTS.keys()) | set(raw_map.keys()))
+    }
 
     states = sorted(state_dist_map.keys()) if state_dist_map else sorted(STATE_DISTRICTS.keys())
     crops = cat_opts.get("Crop", CROPS)

@@ -1,10 +1,12 @@
-# Virtual environments
+# Virtual environments & dependencies
 venv/
 .venv/
 env/
 ENV/
+frontend/node_modules/
+frontend/dist/
 
-# Python cache & build artifacts
+# Python & ML caches
 __pycache__/
 *.py[cod]
 *$py.class
@@ -12,19 +14,20 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+catboost_info/
 build/
 dist/
 *.egg-info/
 
-# IDE & OS files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+# Environment & local databases
+.env
+*.db
+backend/*.db
+data/*.db
+backend/datasets/uploaded_*.csv
+data/uploaded_*.csv
 
-# Temporary / local database / generated runtime logs
+# Logs & temp files
 *.log
 *.tmp
-data/*.db
-data/uploaded_*.csv
 scratch/

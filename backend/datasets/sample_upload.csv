@@ -1,0 +1,61 @@
+State,District,Crop,Season,Soil_Type,Soil_pH,Nitrogen,Phosphorus,Potassium,Rainfall_mm,Temperature_C,Humidity,Area_Hectares,Irrigation,Fertilizer_Used,Sowing_Month,Yield_Ton_Per_Hectare,Year,Crop_Variety,Organic_Carbon,Solar_Radiation,NDVI,Dry_Spell_Days
+Tamil Nadu,Salem,Groundnut,Kharif,Sandy,6.29,67.7,62.1,64.0,794.7,28.7,53.8,2.04,Rainfed,Organic,June,2.21,2021,VRI-2,0.73,19.68,0.566,8.5
+Andhra Pradesh,Krishna,Rice,Kharif,Loamy,6.46,163.5,41.5,40.8,1557.9,31.1,76.9,3.56,Canal,NPK Balanced,June,5.47,2025,Ponni,0.54,15.81,0.702,2.5
+Andhra Pradesh,Kurnool,Sugarcane,Whole Year,Black,6.97,115.2,24.7,44.2,1176.4,28.0,86.2,1.67,Tube Well,NPK Balanced,October,96.94,2024,CO-0238,0.62,15.73,0.465,11.1
+Tamil Nadu,Madurai,Cotton,Kharif,Alluvial,6.33,58.7,33.3,58.9,820.8,26.5,61.5,1.33,Canal,NPK Balanced,May,2.69,2018,Suraj,0.75,20.5,0.522,10.2
+Maharashtra,Nagpur,Sugarcane,Whole Year,Black,6.94,76.0,24.9,51.3,1481.4,29.1,87.2,2.47,Canal,NPK Balanced,October,99.41,2023,CO-86032,0.6,17.73,0.578,2.6
+Punjab,Ludhiana,Groundnut,Rabi,Loamy,6.68,87.9,24.5,31.7,749.9,34.2,89.7,2.55,Rainfed,Urea Rich,June,1.18,2019,TMV-7,0.79,19.83,0.442,8.8
+Karnataka,Belagavi,Soybean,Kharif,Black,6.11,93.3,76.3,52.3,638.9,21.7,56.8,3.81,Rainfed,NPK Balanced,June,1.94,2021,JS-335,0.94,16.18,0.443,19.1
+Tamil Nadu,Coimbatore,Millet,Kharif,Red,5.83,100.5,73.3,52.9,492.9,34.7,54.1,6.2,Rainfed,NPK Balanced,June,1.85,2023,ICMV-221,0.69,17.19,0.51,17.2
+Maharashtra,Pune,Millet,Kharif,Sandy,7.44,66.4,58.3,42.9,441.2,31.2,65.4,2.05,Drip,NPK Balanced,October,2.44,2025,CO-7,0.72,18.79,0.355,16.3
+Uttar Pradesh,Varanasi,Cotton,Kharif,Black,7.39,79.5,42.8,68.0,934.0,27.4,53.4,0.99,Tube Well,NPK Balanced,July,3.14,2021,Bt-Bunny,0.84,17.78,0.534,10.9
+Andhra Pradesh,Krishna,Rice,Kharif,Sandy,6.92,71.7,37.5,11.3,991.4,25.1,69.7,9.4,Canal,Organic,November,3.3,2025,ADT-43,0.68,18.2,0.482,4.5
+Uttar Pradesh,Varanasi,Soybean,Kharif,Black,6.25,119.9,55.0,43.2,479.1,25.1,63.5,4.3,Canal,NPK Balanced,June,2.89,2024,JS-95-60,0.69,19.24,0.574,12.3
+Punjab,Patiala,Maize,Rabi,Clay,7.44,107.3,35.8,30.0,809.9,26.7,48.4,1.52,Drip,NPK Balanced,June,5.04,2025,CO-6,0.98,21.47,0.501,12.6
+Punjab,Amritsar,Groundnut,Rabi,Sandy,6.41,104.5,42.0,18.4,887.7,21.5,70.2,1.68,Canal,Organic,December,2.04,2022,VRI-2,0.79,17.45,0.503,10.4
+Maharashtra,Nagpur,Millet,Kharif,Sandy,6.64,72.7,63.8,28.8,438.1,34.2,59.1,2.02,Rainfed,Urea Rich,July,1.6,2024,ICMV-221,0.89,24.33,0.398,16.5
+Karnataka,Mysuru,Soybean,Kharif,Loamy,6.0,105.0,66.5,61.0,785.5,26.3,69.9,3.2,Rainfed,NPK Balanced,July,2.25,2021,JS-95-60,0.22,23.67,0.522,5.3
+Andhra Pradesh,Guntur,Sugarcane,Whole Year,Black,6.96,67.4,45.6,47.3,1749.9,25.2,70.8,2.44,Tube Well,DAP + Potash,September,69.04,2023,CO-0238,0.8,23.24,0.545,1.2
+Andhra Pradesh,Guntur,Sugarcane,Whole Year,Loamy,5.6,146.3,40.7,51.9,839.2,24.5,56.8,2.57,Drip,Organic,October,65.77,2023,CO-0238,1.01,15.96,0.634,12.3
+Uttar Pradesh,Varanasi,Millet,Kharif,Loamy,7.4,92.8,69.7,51.7,391.6,24.7,43.6,0.8,Rainfed,Organic,October,1.53,2019,ICMV-221,0.54,17.35,0.553,17.1
+Tamil Nadu,Salem,Rice,Kharif,Clay,5.81,108.7,45.0,55.9,1795.7,25.8,64.0,2.77,Drip,NPK Balanced,March,5.05,2018,Ponni,0.8,21.92,0.684,2.0
+Andhra Pradesh,Krishna,Millet,Kharif,Loamy,6.58,105.0,34.7,21.4,331.5,28.3,49.2,2.7,Sprinkler,DAP + Potash,June,2.36,2021,CO-7,0.26,24.7,0.401,18.6
+Karnataka,Belagavi,Cotton,Kharif,Black,7.23,140.9,49.5,60.5,670.2,25.2,64.1,2.74,Canal,DAP + Potash,June,3.22,2023,Suraj,0.71,15.78,0.615,14.4
+Maharashtra,Nashik,Maize,Kharif,Loamy,7.04,72.0,24.0,10.0,1219.9,26.6,59.7,2.27,Drip,Organic,April,3.53,2021,CO-6,0.6,19.99,0.544,3.2
+Maharashtra,Nagpur,Wheat,Rabi,Clay,6.27,137.7,44.9,75.3,763.7,20.5,60.5,1.55,Rainfed,Minimal,November,3.22,2024,PBW-550,0.62,23.51,0.534,10.6
+Karnataka,Mysuru,Wheat,Rabi,Loamy,6.95,89.3,43.9,47.1,418.8,22.5,64.3,8.8,Canal,NPK Balanced,December,4.63,2020,HD-2967,0.76,19.73,0.504,16.2
+Uttar Pradesh,Meerut,Millet,Rabi,Loamy,6.8,96.6,35.8,66.2,441.6,27.6,57.2,2.54,Canal,Urea Rich,June,2.28,2020,CO-7,0.88,19.1,0.553,10.0
+Maharashtra,Nashik,Groundnut,Rabi,Red,6.12,60.7,59.4,86.0,490.2,27.8,77.3,0.67,Tube Well,Minimal,June,2.19,2023,VRI-2,0.46,14.59,0.533,14.7
+Uttar Pradesh,Meerut,Soybean,Kharif,Clay,7.16,74.9,37.8,59.7,811.8,19.9,71.1,2.89,Rainfed,DAP + Potash,June,1.17,2025,JS-335,0.89,15.19,0.444,11.9
+Andhra Pradesh,Kurnool,Sugarcane,Whole Year,Alluvial,6.43,110.1,39.5,42.6,1035.8,20.3,87.3,1.7,Tube Well,Organic,October,49.55,2024,CO-86032,1.02,26.66,0.502,8.2
+Karnataka,Belagavi,Millet,Kharif,Sandy,6.4,90.5,57.8,18.8,415.1,36.7,50.3,2.65,Tube Well,Organic,August,1.3,2024,ICMV-221,0.76,23.84,0.559,11.2
+Punjab,Patiala,Groundnut,Kharif,Red,5.28,43.3,55.7,40.6,741.7,28.0,55.2,11.22,Tube Well,Urea Rich,July,2.4,2025,TMV-7,0.16,14.29,0.417,14.3
+Uttar Pradesh,Lucknow,Soybean,Kharif,Loamy,6.1,81.1,40.3,64.2,646.3,24.5,69.0,1.19,Rainfed,Urea Rich,June,1.91,2022,JS-95-60,1.05,17.71,0.395,15.5
+Tamil Nadu,Coimbatore,Cotton,Kharif,Alluvial,7.73,63.8,33.4,60.1,813.3,28.0,66.7,0.9,Sprinkler,NPK Balanced,June,2.75,2018,Suraj,0.67,15.19,0.48,11.2
+Maharashtra,Nashik,Sugarcane,Whole Year,Loamy,6.25,141.8,52.5,63.8,1008.2,30.6,72.6,2.36,Sprinkler,NPK Balanced,January,106.88,2022,CO-0238,0.47,20.26,0.599,9.0
+Andhra Pradesh,Guntur,Wheat,Rabi,Loamy,7.36,152.5,56.3,43.3,561.6,18.9,48.4,1.11,Canal,Urea Rich,November,5.01,2018,PBW-550,0.52,25.06,0.582,18.7
+Tamil Nadu,Madurai,Soybean,Kharif,Loamy,5.33,97.7,39.1,27.0,1045.5,30.9,68.4,0.98,Sprinkler,NPK Balanced,June,1.95,2018,JS-95-60,1.09,22.82,0.59,9.3
+Andhra Pradesh,Krishna,Rice,Kharif,Clay,6.23,88.5,30.7,47.3,928.0,28.8,81.7,4.44,Canal,NPK Balanced,September,4.63,2025,IR-64,0.56,12.78,0.571,9.9
+Uttar Pradesh,Lucknow,Cotton,Kharif,Alluvial,6.35,84.8,51.5,46.4,744.3,26.2,54.0,2.56,Tube Well,Organic,May,2.59,2022,Bt-Bunny,0.59,19.5,0.527,10.6
+Andhra Pradesh,Guntur,Wheat,Rabi,Clay,6.82,96.0,46.1,71.9,615.4,25.6,47.3,1.68,Sprinkler,DAP + Potash,December,4.26,2023,HD-2967,0.15,17.28,0.448,10.6
+Punjab,Ludhiana,Millet,Kharif,Sandy,6.36,76.3,47.3,55.0,543.3,30.2,34.0,1.97,Rainfed,NPK Balanced,October,2.13,2023,CO-7,0.5,12.23,0.463,13.4
+Punjab,Patiala,Millet,Rabi,Clay,5.1,40.5,34.7,40.0,464.4,28.9,62.0,0.72,Drip,NPK Balanced,June,1.82,2018,ICMV-221,0.63,16.34,0.481,11.5
+Karnataka,Mysuru,Soybean,Kharif,Loamy,6.44,60.6,36.0,57.1,616.5,29.6,77.0,0.57,Drip,Minimal,July,1.91,2018,JS-95-60,0.84,23.1,0.543,14.5
+Tamil Nadu,Erode,Rice,Kharif,Alluvial,6.25,95.2,55.2,71.0,1454.5,29.1,67.1,2.46,Canal,Urea Rich,July,5.75,2025,Ponni,1.08,18.22,0.625,8.7
+Uttar Pradesh,Meerut,Rice,Rabi,Clay,5.17,109.5,55.6,29.1,1812.6,25.3,95.0,2.32,Rainfed,Organic,June,3.51,2021,ADT-43,0.56,18.49,0.674,4.1
+Punjab,Amritsar,Soybean,Kharif,Loamy,6.34,102.1,57.9,32.0,931.6,24.5,52.5,2.49,Drip,DAP + Potash,June,2.9,2018,JS-95-60,0.49,19.92,0.442,11.6
+Tamil Nadu,Erode,Soybean,Kharif,Black,6.11,122.9,71.7,82.3,710.0,27.3,73.3,2.03,Tube Well,Minimal,July,2.32,2022,JS-335,1.01,18.89,0.62,12.5
+Andhra Pradesh,Krishna,Sugarcane,Whole Year,Alluvial,6.06,141.2,40.0,20.2,1042.6,29.2,69.4,2.64,Tube Well,Urea Rich,January,86.48,2021,CO-86032,0.49,17.42,0.586,11.2
+Tamil Nadu,Erode,Cotton,Kharif,Loamy,7.81,101.5,40.0,58.7,699.8,31.6,54.7,4.19,Sprinkler,Urea Rich,June,2.4,2022,Suraj,0.6,21.08,0.459,14.2
+Maharashtra,Nashik,Soybean,Kharif,Black,6.28,98.5,87.1,25.2,757.3,27.5,67.1,1.54,Rainfed,Organic,March,1.94,2020,JS-95-60,1.04,19.92,0.635,11.2
+Andhra Pradesh,Krishna,Wheat,Rabi,Loamy,6.13,87.7,22.5,33.6,744.7,30.1,52.4,2.87,Rainfed,NPK Balanced,December,2.06,2020,HD-2967,0.77,23.09,0.509,12.5
+Maharashtra,Nagpur,Wheat,Rabi,Alluvial,7.28,100.8,37.5,72.1,629.2,23.5,69.8,3.05,Drip,DAP + Potash,November,4.61,2023,HD-2967,1.07,22.12,0.569,14.6
+Karnataka,Mysuru,Soybean,Kharif,Loamy,5.71,87.3,49.6,51.4,664.1,27.3,56.6,1.79,Sprinkler,Organic,June,2.47,2023,JS-95-60,0.97,19.94,0.495,12.5
+Maharashtra,Nashik,Groundnut,Kharif,Sandy,7.13,89.7,68.6,51.1,606.2,27.0,78.3,2.14,Rainfed,Urea Rich,December,2.36,2024,TMV-7,0.73,11.08,0.533,6.9
+Andhra Pradesh,Guntur,Maize,Kharif,Loamy,6.92,98.5,48.0,76.5,490.6,20.7,61.5,1.16,Rainfed,NPK Balanced,July,3.63,2019,DHM-117,0.18,17.69,0.458,9.4
+Maharashtra,Nagpur,Sugarcane,Whole Year,Alluvial,5.84,70.6,50.4,56.6,937.8,32.1,64.4,1.7,Canal,NPK Balanced,January,75.33,2018,CO-0238,0.81,20.53,0.45,10.2
+Andhra Pradesh,Kurnool,Wheat,Rabi,Clay,7.98,55.7,33.2,76.7,374.8,18.2,62.0,1.29,Rainfed,NPK Balanced,November,2.44,2024,PBW-550,0.49,18.17,0.419,12.9
+Karnataka,Belagavi,Maize,Rabi,Red,5.41,23.0,28.9,73.8,1005.2,26.5,72.4,1.41,Rainfed,NPK Balanced,January,3.84,2020,CO-6,0.71,15.62,0.481,11.2
+Uttar Pradesh,Varanasi,Millet,Rabi,Red,6.12,95.9,57.1,61.1,606.9,26.4,68.0,1.59,Rainfed,DAP + Potash,July,1.67,2019,ICMV-221,1.06,16.8,0.525,16.1
+Andhra Pradesh,Krishna,Soybean,Kharif,Black,6.86,93.8,75.8,41.3,747.8,28.9,61.8,3.37,Canal,Urea Rich,June,2.51,2020,JS-335,0.94,18.34,0.505,11.4
+Punjab,Ludhiana,Groundnut,Kharif,Loamy,7.27,106.6,44.5,71.5,307.8,29.9,62.6,8.61,Rainfed,Urea Rich,July,1.56,2025,VRI-2,0.24,19.3,0.505,11.5
